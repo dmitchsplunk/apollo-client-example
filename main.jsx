@@ -40,6 +40,7 @@ const tracingLink = new ApolloLink((operation, forward) => {
 
     const span = tracer.startSpan(spanName, {
         attributes: {
+            "workflow.name": operationName || "anonymous",
             "graphql.operation.name": operationName || "anonymous",
             "graphql.operation.type": opType,
             "graphql.endpoint": GRAPHQL_ENDPOINT,
